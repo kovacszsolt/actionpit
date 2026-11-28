@@ -5,6 +5,42 @@ Pin a **tag or commit SHA** in workflows and Terraform module sources (`?ref=`) 
 
 Newest releases appear first.
 
+## v3.1.2 — 2026-11-28
+
+## Highlights
+
+- **Terraform — Azure** [`storage-account`](terraform/modules/azure/storage-account/): optional **`blob_cors_rules`** for Blob service CORS (e.g. browser `GET` of SAS URLs from your app origin).
+
+## Terraform
+
+### Changed
+
+| Module | Change |
+|--------|--------|
+| `terraform/modules/azure/storage-account` | New `blob_cors_rules` list (`allowed_headers`, `allowed_methods`, `allowed_origins`, `exposed_headers`, `max_age_in_seconds`). When empty, the module does not manage `blob_properties` CORS (backward compatible). Validates `max_age_in_seconds >= 0`. |
+
+Example:
+
+```hcl
+module "storage" {
+  source = "github.com/kovacszsolt/actionpit/terraform/modules/azure/storage-account?ref=v3.1.2"
+
+  # … name, resource_group_name, location, etc.
+
+  blob_cors_rules = [
+    {
+      allowed_headers    = ["*"]
+      allowed_methods    = ["GET", "HEAD"]
+      allowed_origins    = ["https://app.example.com"]
+      exposed_headers    = ["*"]
+      max_age_in_seconds = 3600
+    }
+  ]
+}
+```
+
+**Full Changelog**: https://github.com/kovacszsolt/actionpit/compare/v3.1.1...v3.1.2
+
 ## v3.1.1 — 2026-11-20
 
 ## Highlights
