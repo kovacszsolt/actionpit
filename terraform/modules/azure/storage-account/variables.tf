@@ -132,3 +132,25 @@ variable "tags" {
   default     = {}
 }
 
+variable "blob_cors_rules" {
+  description = <<-EOT
+    CORS rules for the Blob service (e.g. browser GET of SAS URLs from the app origin).
+    Leave empty to omit blob_properties CORS management.
+  EOT
+  type = list(object({
+    allowed_headers    = list(string)
+    allowed_methods    = list(string)
+    allowed_origins    = list(string)
+    exposed_headers    = list(string)
+    max_age_in_seconds = number
+  }))
+  default = []
+
+  validation {
+    condition = alltrue([
+      for rule in var.blob_cors_rules : rule.max_age_in_seconds >= 0
+    ])
+    error_message = "blob_cors_rules.max_age_in_seconds must be >= 0."
+  }
+}
+
