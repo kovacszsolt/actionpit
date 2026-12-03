@@ -1,0 +1,24 @@
+version: '3'
+
+# Optional: load dev env (add paths that exist in the repo)
+# dotenv:
+#   - .env
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  # Example package task — rename and adjust after discovery
+  # api:
+  #   desc: Start API server
+  #   dir: backend
+  #   cmds:
+  #     - go run ./cmd/server
+
+  # web:
+  #   desc: Start frontend dev server
+  #   dir: frontend
+  #   cmds:
+  #     - pnpm dev

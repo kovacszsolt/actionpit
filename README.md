@@ -1,6 +1,6 @@
 # actionpit
 
-Reusable building blocks for shipping apps on **GitHub Actions**, **Terraform** (AWS & Azure), and **Go**.
+Reusable building blocks for shipping apps on **GitHub Actions**, **Terraform** (AWS & Azure), and **Go**, plus **Cursor prompts** and **agent skills** for consistent AI-assisted workflows.
 
 Pin a **tag or commit SHA** in production — avoid floating `@main` / `@latest` for workflows and modules you depend on.
 
@@ -13,6 +13,8 @@ Pin a **tag or commit SHA** in production — avoid floating `@main` / `@latest`
 | Terraform modules (Azure) | [`terraform/modules/azure/`](terraform/modules/azure/) | [docs/terraform/azure](docs/terraform/azure/README.md) |
 | Go packages | [`go/pkg/`](go/pkg/) | [docs/go](docs/go/README.md) |
 | Shell scripts | [`scripts/`](scripts/) | [docs/scripts](docs/scripts/README.md) |
+| Prompts | [`prompts/`](prompts/) | — |
+| Agent skills | [`skills/`](skills/) | each folder has `SKILL.md` |
 
 ---
 
@@ -118,6 +120,55 @@ Details: **[docs/scripts/README.md](docs/scripts/README.md)**.
 
 ---
 
+## Prompts
+
+Reusable chat / OpenSpec starters in [`prompts/`](prompts/). Copy into a new project, adapt placeholders, or `@`-mention the file in Cursor.
+
+| File | Purpose |
+|------|---------|
+| [`openspec-first-propse.md`](prompts/openspec-first-propse.md) | OpenSpec **propose** for a new app — requirements from assignment + customer answers, phased `tasks.md`, no code yet |
+| [`openspec-redesign.md`](prompts/openspec-redesign.md) | OpenSpec **propose** for UI redesign from `docs/design/` — tokens, component mapping, behavior unchanged |
+| [`opendesign-first-shoot.md`](prompts/opendesign-first-shoot.md) | Greenfield UI build with a `DESIGN.md` system — tokens, a11y, responsive states |
+
+---
+
+## Agent skills
+
+[Cursor Agent Skills](https://cursor.com/docs/context/skills) (and compatible agents) live under [`skills/<name>/`](skills/). Each skill is a `SKILL.md` plus optional `references/` and scripts.
+
+**Enable in a repo** (pick one):
+
+```bash
+# project-local (committed via .cursor/skills)
+ln -s "$(pwd)/skills/github-actions-pipelines" .cursor/skills/github-actions-pipelines
+
+# or user-global
+ln -s /path/to/actionpit/skills/go-backend-architecture ~/.cursor/skills/go-backend-architecture
+```
+
+The agent loads skills when the task matches the skill’s `description` in frontmatter. To author or extend skills, use [`skills/skill-creator/`](skills/skill-creator/).
+
+| Skill | Purpose |
+|-------|---------|
+| [`github-actions-pipelines`](skills/github-actions-pipelines/) | CI/CD with actionpit composite actions (SHA-pinned `uses`, env vars/secrets) |
+| [`infrastructure-terragrunt`](skills/infrastructure-terragrunt/) | Terragrunt + actionpit Terraform modules (Azure/AWS stacks) |
+| [`go-backend-architecture`](skills/go-backend-architecture/) | Layered Go HTTP API — handlers, services, sqlc, routes |
+| [`go-backend-auth`](skills/go-backend-auth/) | Registration, login, JWT/cookies, invites, Google sign-in |
+| [`go-backend-sqlc`](skills/go-backend-sqlc/) | sqlc queries, codegen, schema sync |
+| [`go-backend-migrations`](skills/go-backend-migrations/) | golang-migrate up/down for PostgreSQL |
+| [`go-backend-env`](skills/go-backend-env/) | Typed config, `.env.example`, DB URLs |
+| [`go-backend-coding-style`](skills/go-backend-coding-style/) | Go naming, errors, handlers, tests |
+| [`google-sign-in`](skills/google-sign-in/) | Google Identity Services — browser + backend + React |
+| [`astryx-setup`](skills/astryx-setup/) | Bootstrap Astryx in React 19 / Vite |
+| [`astryx-ui-building`](skills/astryx-ui-building/) | Screens and layouts with Astryx components |
+| [`astryx-theming`](skills/astryx-theming/) | Themes, tokens, dark mode |
+| [`requirements-interview`](skills/requirements-interview/) | Structured interview before an OpenSpec change |
+| [`taskfile`](skills/taskfile/) | `Taskfile.yml` for [go-task](https://taskfile.dev) |
+| [`skill-creator`](skills/skill-creator/) | Create, review, and validate new skills |
+| [`rust-skills`](skills/rust-skills/) | Rust guidelines (vendored [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills)) |
+
+---
+
 ## Layout
 
 ```text
@@ -128,6 +179,8 @@ actionpit/
 │   └── azure/
 ├── go/pkg/                 # one Go module per package
 ├── scripts/
+├── prompts/                # OpenSpec / Open Design chat starters
+├── skills/                 # Cursor agent skills (SKILL.md per folder)
 └── docs/                   # catalogues & deeper guides
 ```
 
