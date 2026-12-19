@@ -28,13 +28,14 @@ data "aws_iam_policy_document" "api_access" {
   }
 
   statement {
-    sid    = "ObjectReadWrite"
+    sid    = "ObjectReadWriteDelete"
     effect = "Allow"
 
     actions = [
       "s3:GetObject",
       "s3:PutObject",
       "s3:HeadObject",
+      "s3:DeleteObject",
     ]
 
     resources = [
@@ -47,7 +48,7 @@ resource "aws_iam_policy" "api_access" {
   count = local.create_api_access_user ? 1 : 0
 
   name        = "${var.api_access_iam_user_name}-policy"
-  description = "Read/write objects in ${var.bucket_name} (API / backend access)."
+  description = "Read/write/delete objects in ${var.bucket_name} (API / backend access)."
   policy      = data.aws_iam_policy_document.api_access[0].json
 
   tags = var.tags
