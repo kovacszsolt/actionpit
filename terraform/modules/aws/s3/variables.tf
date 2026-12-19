@@ -77,3 +77,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "api_access_iam_user_name" {
+  description = "When set, creates an IAM user with read/write access to this bucket and a single access key (for backends outside AWS, e.g. admin API)."
+  type        = string
+  default     = null
+}
