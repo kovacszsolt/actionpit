@@ -85,37 +85,63 @@ resource "aws_s3_bucket_lifecycle_configuration" "main" {
   }
 }
 
-data "aws_iam_policy_document" "cloudfront_read" {
-  count = length(var.cloudfront_distribution_arns) > 0 ? 1 : 0
+data "aws_iam_policy_document" "bucket" {
+  count = var.public_read || length(var.cloudfront_distribution_arns) > 0 ? 1 : 0
 
-  statement {
-    sid    = "AllowCloudFrontServicePrincipalReadOnly"
-    effect = "Allow"
+  dynamic "statement" {
+    for_each = var.public_read ? [1] : []
 
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
+    content {
+      sid    = "PublicReadGetObject"
+      effect = "Allow"
+
+      principals {
+        type        = "*"
+        identifiers = ["*"]
+      }
+
+      actions = [
+        "s3:GetObject",
+      ]
+
+      resources = [
+        "${aws_s3_bucket.main.arn}/*",
+      ]
     }
+  }
 
-    actions = [
-      "s3:GetObject",
-    ]
+  dynamic "statement" {
+    for_each = length(var.cloudfront_distribution_arns) > 0 ? [1] : []
 
-    resources = [
-      "${aws_s3_bucket.main.arn}/*",
-    ]
+    content {
+      sid    = "AllowCloudFrontServicePrincipalReadOnly"
+      effect = "Allow"
 
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-      values   = var.cloudfront_distribution_arns
+      principals {
+        type        = "Service"
+        identifiers = ["cloudfront.amazonaws.com"]
+      }
+
+      actions = [
+        "s3:GetObject",
+      ]
+
+      resources = [
+        "${aws_s3_bucket.main.arn}/*",
+      ]
+
+      condition {
+        test     = "StringEquals"
+        variable = "AWS:SourceArn"
+        values   = var.cloudfront_distribution_arns
+      }
     }
   }
 }
 
-resource "aws_s3_bucket_policy" "cloudfront_read" {
-  count = length(var.cloudfront_distribution_arns) > 0 ? 1 : 0
+resource "aws_s3_bucket_policy" "main" {
+  count = var.public_read || length(var.cloudfront_distribution_arns) > 0 ? 1 : 0
 
   bucket = aws_s3_bucket.main.id
-  policy = data.aws_iam_policy_document.cloudfront_read[0].json
+  policy = data.aws_iam_policy_document.bucket[0].json
 }

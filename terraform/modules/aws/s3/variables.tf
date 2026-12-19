@@ -43,6 +43,12 @@ variable "block_public_access" {
   default     = true
 }
 
+variable "public_read" {
+  description = "Allow anonymous s3:GetObject on all objects. Set block_public_access = false when enabling."
+  type        = bool
+  default     = false
+}
+
 variable "object_ownership" {
   description = "Object ownership setting. BucketOwnerEnforced disables ACLs."
   type        = string

@@ -18,6 +18,16 @@ output "region" {
   value       = aws_s3_bucket.main.region
 }
 
+output "public_read_enabled" {
+  description = "Whether anonymous GetObject is allowed on object keys."
+  value       = var.public_read
+}
+
+output "public_object_url_prefix" {
+  description = "HTTPS prefix for public object URLs when public_read is true (append object key)."
+  value       = var.public_read ? "https://${aws_s3_bucket.main.bucket_regional_domain_name}/" : null
+}
+
 output "api_access_iam_user_name" {
   description = "IAM user name when api_access_iam_user_name was set."
   value       = local.create_api_access_user ? aws_iam_user.api_access[0].name : null

@@ -65,7 +65,7 @@ Where supported, pass `tags` as `map(string)`. Align with your organisation’s 
 
 ### Storage and CDN
 
-- **`s3`** – Private-by-default bucket (`block_public_access`, `BucketOwnerEnforced`). Optional versioning, AES256/`aws:kms` SSE, lifecycle rules, and inline CloudFront OAC read policy when `cloudfront_distribution_arns` is set.
+- **`s3`** – Private-by-default bucket (`block_public_access`, `BucketOwnerEnforced`). Optional `public_read` (anonymous `GetObject` + `block_public_access = false`), versioning, AES256/`aws:kms` SSE, lifecycle rules, and CloudFront OAC read when `cloudfront_distribution_arns` is set.
 - **`s3-cloudfront-oac-policy`** – Same OAC read policy for a **pre-existing** bucket (use when the bucket and distribution are created in separate steps).
 - **`cloudfront`** – S3 REST origin with Origin Access Control. Routing modes via `site_mode`:
   - `plain` – no rewrite (optional `spa_fallback` / `static_site_index_rewrite` flags still apply)
